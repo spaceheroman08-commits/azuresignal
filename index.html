@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AZURE - Signal Trading</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="logo.png" type="image/png">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <img src="logo.png" alt="AZURE" class="logo" onerror="this.style.display='none'">
+        <span class="app-name">AZURE</span>
+      </div>
+      <div class="header-right" id="header-profile">
+        <img src="https://ui-avatars.com/api/?name=Pro+Trader&background=1e3a5f&color=fff" alt="Profil" class="avatar" id="user-avatar">
+        <span class="username" id="username">Pro Trader</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content">
+      <!-- BERANDA -->
+      <section id="beranda" class="page active">
+        <div class="welcome">
+          <h2>Selamat Datang</h2>
+          <p>Pilih market untuk mendapatkan signal</p>
+        </div>
+
+        <div class="menu-cards">
+          <div class="card forex" onclick="generateSignal('forex')">
+            <div class="card-icon">📈</div>
+            <div class="card-title">SIGNAL FOREX</div>
+            <div class="card-desc">XAUUSD & Major Pairs</div>
+          </div>
+
+          <div class="card crypto" onclick="generateSignal('crypto')">
+            <div class="card-icon">₿</div>
+            <div class="card-title">SIGNAL FUTURES CRYPTO</div>
+            <div class="card-desc">BTC, ETH & Altcoins</div>
+          </div>
+
+          <div class="card pocket disabled">
+            <div class="card-icon">⏱️</div>
+            <div class="card-title">SIGNAL POCKET OPTIONS</div>
+            <div class="coming-soon">COMING SOON</div>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <h3>Money Management</h3>
+          <ul>
+            <li>Risiko maksimal 1-2% per trade</li>
+            <li>Jangan FOMO, ikuti rencana</li>
+            <li>Gunakan Stop Loss selalu</li>
+            <li>Maksimal 3 posisi terbuka bersamaan</li>
+          </ul>
+        </div>
+
+        <div class="warning-box">
+          ⚠️ <strong>Peringatan:</strong> Trading berisiko tinggi. Gunakan uang yang siap Anda kehilangan. Aplikasi ini bukan saran keuangan.
+        </div>
+      </section>
+
+      <!-- HASIL SIGNAL -->
+      <section id="hasil-signal" class="page">
+        <div class="back-btn" onclick="showPage('beranda')">← Kembali</div>
+        <div id="signal-content"></div>
+      </section>
+
+      <!-- RIWAYAT -->
+      <section id="riwayat" class="page">
+        <h2 class="page-title">Riwayat Trading</h2>
+
+        <div class="profit-summary">
+          <div class="profit-card">
+            <span class="label">Hari Ini</span>
+            <span class="value green" id="profit-hari">+$0.00</span>
+          </div>
+          <div class="profit-card">
+            <span class="label">Minggu Ini</span>
+            <span class="value green" id="profit-minggu">+$0.00</span>
+          </div>
+          <div class="profit-card">
+            <span class="label">Bulan Ini</span>
+            <span class="value green" id="profit-bulan">+$0.00</span>
+          </div>
+        </div>
+
+        <div class="history-list" id="history-list">
+          <!-- Diisi oleh JavaScript -->
+        </div>
+      </section>
+
+      <!-- PROFIL -->
+      <section id="profil" class="page">
+        <div class="profile-header">
+          <img src="https://ui-avatars.com/api/?name=Pro+Trader&background=1e3a5f&color=fff&size=120" alt="Profil" class="profile-avatar" id="profile-avatar">
+          <h2 id="profile-name">Pro Trader</h2>
+          <p class="profile-email">trader@azure.app</p>
+        </div>
+
+        <div class="menu-list">
+          <div class="menu-item" onclick="editProfil()">
+            <span>✏️ Edit Profil</span>
+            <span>›</span>
+          </div>
+          <div class="menu-item" onclick="showAkun()">
+            <span>🔒 Akun dan Keamanan</span>
+            <span>›</span>
+          </div>
+          <div class="menu-item" onclick="openTelegram()">
+            <span>💬 Komunitas (Telegram)</span>
+            <span>›</span>
+          </div>
+          <div class="menu-item logout" onclick="logout()">
+            <span>🚪 Keluar</span>
+            <span>›</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" onclick="showPage('beranda')" data-page="beranda">
+        <span class="nav-icon">🏠</span>
+        <span>Beranda</span>
+      </button>
+      <button class="nav-btn" onclick="showPage('riwayat')" data-page="riwayat">
+        <span class="nav-icon">📋</span>
+        <span>Riwayat</span>
+      </button>
+      <button class="nav-btn" onclick="showPage('profil')" data-page="profil">
+        <span class="nav-icon">👤</span>
+        <span>Profil</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
